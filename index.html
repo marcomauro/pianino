@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accordi in tempo reale</title>
-<meta name="claude:search" content="Lettore che mostra gli accordi di un brano in tempo reale mentre suona l’mp3 caricato dal computer: accordo corrente e successivo, tempi della battuta, schema di tutto il brano. Diagrammi per chitarra, tastiera per pianoforte e una tastiera semplificata per bambini da Do a Fa con il numero delle dita. Tema scuro, simile a un play-along o a un karaoke degli accordi.">
+<title>Pianino</title>
+<meta name="claude:search" content="Pianino, un gioco per imparare a suonare il piano con le canzoni: mostra gli accordi in tempo reale mentre suona l’mp3 caricato dal computer: accordo corrente e successivo, tempi della battuta, schema di tutto il brano. Diagrammi per chitarra, tastiera per pianoforte e una tastiera semplificata per bambini da Do a Fa con il numero delle dita. Tema scuro, simile a un play-along o a un karaoke degli accordi.">
 <style>
   :root{color-scheme:dark;
     --bg:#1f1e1b; --panel:#2a2925; --panel2:#33312c; --line:#45423b;
@@ -107,7 +107,7 @@
 <div class="wrap">
   <header>
     <div>
-      <h1 id="songTitle">Accordi in tempo reale</h1>
+      <h1 id="songTitle">Pianino</h1>
       <div class="sub" id="songSub"></div>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
@@ -288,8 +288,8 @@ function loadSong(id){
       events.push({c, bar:bi, b0:s, t0:beatT(s), t1:beatT(ci===b.chords.length-1 ? b.b0+b.n : s+per)}); });
     b.t0=beatT(b.b0); b.t1=beatT(b.b0+b.n);
   });
-  document.title = song.title+' — accordi in tempo reale';
-  $('songTitle').textContent = song.title+' — accordi in tempo reale';
+  document.title = 'Pianino — '+song.title;
+  $('songTitle').textContent = 'Pianino — '+song.title;
   $('songSub').textContent = `${song.artist} · tonalità ${song.key} · ~${song.bpm} BPM · ${song.meter} · battute e cambi ricavati dall'mp3`;
   $('songNote').textContent = song.note+' Se i cambi ti arrivano in anticipo o in ritardo, sposta il cursore Sincronia.';
   $('dropSong').textContent = song.title;
@@ -392,7 +392,7 @@ document.addEventListener('dragleave',()=>dz.classList.remove('over'));
 document.addEventListener('drop',ev=>{ev.preventDefault(); dz.classList.remove('over'); loadFile(ev.dataTransfer.files[0]);});
 window.addEventListener('hashchange',()=>{const s=location.hash.slice(1); if(song && s!==song.id) loadSong(s);});
 
-let saved='guitar'; try{saved=localStorage.getItem('accordi-inst')||'guitar';}catch(_){}
+let saved='kids'; try{saved=localStorage.getItem('accordi-inst')||'kids';}catch(_){}
 document.body.className=saved; inst=saved; [...$('instSeg').children].forEach(b=>b.classList.toggle('on',b.dataset.i===saved));
 loadSong(location.hash.slice(1));
 requestAnimationFrame(tick);
