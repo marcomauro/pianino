@@ -4,7 +4,10 @@ Un gioco per imparare a suonare il piano con le canzoni. Mentre il brano suona, 
 mostra quali tasti premere, quando cambiare e quanto manca al prossimo accordo.
 
 - **Piano bambini** (modalità iniziale): tastiera da Do a Fa (un'ottava più tre tasti), solo mano destra,
-  tre note per accordo con il numero del dito su ogni tasto.
+  con il numero del dito su ogni tasto. Due livelli:
+  - **1 tasto**: per ogni accordo si preme una sola nota, quella che gli dà il nome; la mano resta ferma
+    (pollice sul Mi in *Whisky il ragnetto*, sul Mi♭ in *One Love*).
+  - **3 tasti**: l'accordo intero, tre note.
 - **Pianoforte**: tastiera da Do2 a Do5, mano sinistra (basso) e mano destra (accordo), con dita e rivolto.
 - **Chitarra**: diagrammi degli accordi.
 
